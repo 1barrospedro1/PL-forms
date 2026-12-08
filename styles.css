@@ -1,0 +1,226 @@
+/* ===== Colours used across the form ===== */
+:root {
+    --page-bg: #f4f6fb;
+    --form-bg: #c8ddfb;
+    --fieldset-bg: #dceafb;
+    --fieldset-border: #b9cde9;
+    --legend-bg: #944fe8;
+    --legend-border: #000000;
+    --input-border: #c9c9c9;
+    --focus: #2f7ef5;
+    --valid: #2e9d4f;
+    --invalid: #d93025;
+    --button: #2f7ef5;
+    --button-hover: #1b5fc4;
+    --text: #1c1c1c;
+    --muted: #666;
+}
+
+/* Basic reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+    background-color: var(--page-bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+/* Page header and footer */
+header {
+    max-width: 600px;
+    margin: 1.5em auto 0;
+    padding: 0 1em;
+    font-size: 1.4em;
+    font-weight: bold;
+    text-align: center;
+}
+
+footer {
+    max-width: 600px;
+    margin: 0 auto 1.5em;
+    padding: 0 1em;
+    font-size: 0.85em;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* Container styling */
+form {
+    max-width: 600px;
+    margin: 1em auto;
+    padding: 1.25em;
+    background-color: var(--form-bg);
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Fieldset styling */
+fieldset {
+    margin-bottom: 1.25em;
+    padding: 0.75em 1.25em 1.25em;
+    background-color: var(--fieldset-bg);
+    border: 1px solid var(--fieldset-border);
+    border-radius: 10px;
+    position: relative;
+}
+
+/* Fieldset inside another fieldset (Credit Card) */
+fieldset fieldset {
+    margin: 1em 0 1.25em;
+}
+
+/* Legend styling */
+legend {
+    padding: 0.1em 1.25em;
+    background-color: var(--legend-bg);
+    color: #fff;
+    font-weight: bold;
+    border: 1px solid var(--legend-border);
+    border-radius: 999px;
+}
+
+/* Label and input styling */
+label {
+    display: block;
+    margin: 0.9em 0 0.35em;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="month"],
+input[type="password"],
+textarea,
+select {
+    display: block;
+    width: 100%;
+    padding: 0.75em 1em;
+    font-size: 1em;
+    color: var(--text);
+    background-color: #fff;
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+::placeholder {
+    color: #8a8a8a;
+}
+
+/* Highlight the field being filled in */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--focus);
+    box-shadow: 0 0 0 3px rgba(47, 126, 245, 0.3);
+}
+
+/* Required vs optional: required fields get a red asterisk */
+label:has(+ input:required)::after,
+label:has(+ select:required)::after,
+input[type="checkbox"]:required + label::after,
+fieldset:has(> input[type="radio"]:required) > legend::after {
+    content: " *";
+    color: var(--invalid);
+}
+
+/* The legend is white text on red, so its asterisk stays white */
+fieldset:has(> input[type="radio"]:required) > legend::after {
+    color: #fff;
+}
+
+/* Valid / invalid inputs, only after the user has interacted with them */
+input:user-valid,
+select:user-valid {
+    border-color: var(--valid);
+}
+
+input:user-invalid,
+select:user-invalid {
+    border-color: var(--invalid);
+    background-color: #fff5f4;
+}
+
+/* Radio buttons and checkbox: control on the left, label on the right */
+fieldset:has(> input[type="radio"]),
+fieldset:has(> input[type="checkbox"]) {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 0.6em;
+    row-gap: 0.4em;
+}
+
+input[type="radio"] + label,
+input[type="checkbox"] + label {
+    margin: 0;
+    cursor: pointer;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    width: 1.1em;
+    height: 1.1em;
+    accent-color: var(--focus);
+    cursor: pointer;
+}
+
+/* Checkbox styling */
+input[type="checkbox"] {
+    margin-right: 0;
+}
+
+/* Button styling */
+button[type="submit"],
+input[type="submit"] {
+    display: block;
+    width: 100%;
+    padding: 0.6em 1em;
+    font-size: 1.25em;
+    color: #fff;
+    background-color: var(--button);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button[type="submit"]:hover,
+input[type="submit"]:hover {
+    background-color: var(--button-hover);
+}
+
+button[type="submit"]:focus-visible,
+input[type="submit"]:focus-visible {
+    outline: 3px solid rgba(47, 126, 245, 0.45);
+    outline-offset: 2px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    header {
+        font-size: 1.2em;
+    }
+
+    form {
+        margin: 0.75em 0.5em;
+        padding: 0.75em;
+        border-radius: 10px;
+    }
+
+    fieldset {
+        padding: 0.5em 0.75em 1em;
+    }
+
+    button[type="submit"],
+    input[type="submit"] {
+        font-size: 1.2em;
+    }
+}
