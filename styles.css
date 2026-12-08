@@ -148,6 +148,52 @@ select:user-invalid {
     background-color: #fff5f4;
 }
 
+/* Part 3: state set by validation.js (aria-invalid="true" / "false") */
+input[aria-invalid="false"],
+select[aria-invalid="false"] {
+    border-color: var(--valid);
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"] {
+    border-color: var(--invalid);
+    background-color: #fff5f4;
+}
+
+/* Inline error messages (empty = hidden) */
+.error {
+    display: block;
+    margin-top: 0.3em;
+    color: var(--invalid);
+    font-size: 0.875em;
+    font-weight: bold;
+}
+
+.error:empty {
+    display: none;
+}
+
+/* In the radio / checkbox grids the message takes the whole row */
+fieldset .error {
+    grid-column: 1 / -1;
+}
+
+/* Confirmation shown when the whole form is valid */
+.success {
+    margin-top: 1em;
+    padding: 0.75em 1em;
+    color: #1d6b35;
+    background-color: #e6f6ea;
+    border: 1px solid var(--valid);
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.success[hidden] {
+    display: none;
+}
+
 /* Radio buttons and checkbox: control on the left, label on the right */
 fieldset:has(> input[type="radio"]),
 fieldset:has(> input[type="checkbox"]) {

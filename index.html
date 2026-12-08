@@ -9,13 +9,16 @@
     <title>Responsive Form</title>
     <link rel="stylesheet" href="styles.css">
     <script type="text/javascript" src="loadloc.js" defer></script>
+    <script type="text/javascript" src="validation.js" defer></script>
 </head>
 <body>
 
-<header>PL-FORMS II</header>
+<header>PL-FORMS III</header>
 <article>
 <div>
-  <form id="myform" action="">
+  <!-- novalidate: the browser's own error bubbles are turned off,
+       validation.js shows its own messages next to each field -->
+  <form id="myform" action="" novalidate>
 
     <!-- Personal Information -->
     <fieldset>
@@ -34,17 +37,23 @@
       <label for="firstname">First name</label>
       <input type="text" id="firstname" name="firstname"
              placeholder="Your first name here"
-             autocomplete="given-name" required>
+             autocomplete="given-name" required
+             aria-describedby="firstnameError">
+      <span class="error" id="firstnameError" aria-live="polite"></span>
 
       <label for="lastname">Last name</label>
       <input type="text" id="lastname" name="lastname"
              placeholder="Your last name here"
-             autocomplete="family-name" required>
+             autocomplete="family-name" required
+             aria-describedby="lastnameError">
+      <span class="error" id="lastnameError" aria-live="polite"></span>
 
       <label for="email">Email</label>
       <input type="email" id="email" name="email"
              placeholder="youremail@server.com"
-             autocomplete="email" required>
+             autocomplete="email" required
+             aria-describedby="emailError">
+      <span class="error" id="emailError" aria-live="polite"></span>
     </fieldset>
 
     <!-- Address -->
@@ -54,12 +63,16 @@
       <label for="street">Street</label>
       <input type="text" id="street" name="street"
              placeholder="Street, number, apartment"
-             autocomplete="street-address" required>
+             autocomplete="street-address" required
+             aria-describedby="streetError">
+      <span class="error" id="streetError" aria-live="polite"></span>
 
       <label for="city">City</label>
       <input type="text" id="city" name="city"
              placeholder="City"
-             autocomplete="address-level2" required>
+             autocomplete="address-level2" required
+             aria-describedby="cityError">
+      <span class="error" id="cityError" aria-live="polite"></span>
 
       <label for="state">State/Region</label>
       <input type="text" id="state" name="state"
@@ -70,14 +83,17 @@
       <input type="text" id="postcode" name="postcode"
              placeholder="0000-000"
              pattern="\d{4}-\d{3}"
-             title="Format: DDDD-DDD (e.g. 4900-348)"
-             autocomplete="postal-code" required>
+             autocomplete="postal-code" required
+             aria-describedby="postcodeError">
+      <span class="error" id="postcodeError" aria-live="polite"></span>
 
       <!-- List of Countries (options loaded by loadloc.js) -->
       <label for="loc">Country</label>
-      <select id="loc" name="country" autocomplete="country" required>
+      <select id="loc" name="country" autocomplete="country" required
+              aria-describedby="locError">
         <option value="">Select a country</option>
       </select>
+      <span class="error" id="locError" aria-live="polite"></span>
     </fieldset>
 
     <!-- Payment Details -->
@@ -87,7 +103,8 @@
       <fieldset>
         <legend>Credit Card</legend>
 
-        <input type="radio" id="visa" name="cardtype" value="visa" required>
+        <input type="radio" id="visa" name="cardtype" value="visa" required
+               aria-describedby="cardtypeError">
         <label for="visa">Visa</label>
 
         <input type="radio" id="mastercard" name="cardtype" value="mastercard">
@@ -95,37 +112,49 @@
 
         <input type="radio" id="sas" name="cardtype" value="sas">
         <label for="sas">SAS Card</label>
+
+        <span class="error" id="cardtypeError" aria-live="polite"></span>
       </fieldset>
 
       <label for="cardnumber">Card number</label>
       <input type="text" id="cardnumber" name="cardnumber"
              placeholder="Card number"
              inputmode="numeric" pattern="\d{13,19}" maxlength="19"
-             title="13 to 19 digits, no spaces"
-             autocomplete="cc-number" required>
+             autocomplete="cc-number" required
+             aria-describedby="cardnumberError">
+      <span class="error" id="cardnumberError" aria-live="polite"></span>
 
       <label for="expiry">Expiry date</label>
       <input type="month" id="expiry" name="expiry"
              placeholder="MM/YYYY"
-             autocomplete="cc-exp" required>
+             autocomplete="cc-exp" required
+             aria-describedby="expiryError">
+      <span class="error" id="expiryError" aria-live="polite"></span>
 
       <label for="cvv">CVV</label>
       <input type="text" id="cvv" name="cvv"
              placeholder="XXX"
              inputmode="numeric" pattern="\d{3,4}" maxlength="4"
-             title="3 or 4 digits"
-             autocomplete="cc-csc" required>
+             autocomplete="cc-csc" required
+             aria-describedby="cvvError">
+      <span class="error" id="cvvError" aria-live="polite"></span>
     </fieldset>
 
     <!-- Terms and Conditions -->
     <fieldset>
       <legend>Terms and Conditions</legend>
 
-      <input type="checkbox" id="terms" name="terms" value="accepted" required>
+      <input type="checkbox" id="terms" name="terms" value="accepted" required
+             aria-describedby="termsError">
       <label for="terms">I agree to the terms and conditions</label>
+      <span class="error" id="termsError" aria-live="polite"></span>
     </fieldset>
 
     <input type="submit" value="Submit my details">
+
+    <p class="success" id="formSuccess" role="status" hidden>
+      Thank you! Your details are valid and were submitted.
+    </p>
 
   </form>
 </div>
